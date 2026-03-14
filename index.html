@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanthar Net Elite</title>
+    <style>
+        :root {
+            --primary-red: #ff3b3b; --cool-blue: #007aff;
+            --clr-Thaton: #27ae60; --clr-Thuwanawadi: #e67e22;
+            --clr-Mayangone: #8e44ad; --clr-Bilin: #f1c40f;
+            --clr-Theinzayat: #2980b9;
+        }
+
+        body { background: #f4f7fa; font-family: 'Segoe UI', 'Pyidaungsu', sans-serif; margin: 0; padding: 15px; }
+        .container { width: 100%; max-width: 700px; margin: auto; }
+
+        .main-title { text-align: center; color: var(--primary-red); font-size: 30px; font-weight: 900; margin: 10px 0 20px 0; }
+
+        .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; margin-bottom: 20px; }
+
+        .pill-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+        .pill { padding: 8px 14px; border-radius: 8px; background: #edf2f7; font-size: 11px; font-weight: 700; cursor: pointer; border: none; }
+        .pill.active { background: var(--primary-red); color: white; }
+        .type-pill.active { background: var(--cool-blue); color: white; }
+
+        /* Single Column Form */
+        .form-group { display: flex; flex-direction: column; gap: 10px; }
+        label { font-size: 10px; font-weight: 800; color: #94a3b8; text-transform: uppercase; margin-bottom: -5px; padding-left: 2px; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box; }
+
+        .btn-flex { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-mini { flex: 1; padding: 12px; border-radius: 8px; border: 2px solid var(--cool-blue); background: transparent; cursor: pointer; font-weight: 800; color: var(--cool-blue); }
+        .btn-save { background: var(--cool-blue); color: #fff; }
+
+        /* Table & Filters */
+        .filter-row { display: flex; gap: 8px; margin-bottom: 15px; }
+        .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #eee; }
+        table { width: 100%; border-collapse: collapse; background: #fff; min-width: 600px; }
+        th { background: #f8fafc; padding: 12px; text-align: left; font-size: 11px; color: #475569; border-bottom: 2px solid #eee; }
+        td { padding: 12px; border-bottom: 1px solid #f9f9f9; font-size: 13px; vertical-align: middle; white-space: nowrap; }
+        .wrap-cell { white-space: normal; }
+
+        .br-txt { font-weight: 800; }
+        .t-Thaton { color: var(--clr-Thaton); }
+        .t-Thuwanawadi { color: var(--clr-Thuwanawadi); }
+        .t-Mayangone { color: var(--clr-Mayangone); }
+        .t-Bilin { color: #b8860b; }
+        .t-Theinzayat { color: var(--clr-Theinzayat); }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; }
+            .card { box-shadow: none; border: none; padding: 0; width: 100% !important; }
+            .print-header { display: block !important; text-align: center; font-size: 22px; font-weight: bold; margin-bottom: 15px; }
+            table { width: 100% !important; border: 1pt solid black !important; }
+            th, td { border: 1pt solid black !important; padding: 8px !important; color: black !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="main-title no-print">HANTHAR NET</h1>
+
+    <div class="card no-print">
+        <div class="pill-row">
+            <div class="pill active" onclick="setV('br','Thaton',this)">Thaton</div>
+            <div class="pill" onclick="setV('br','Thuwanawadi',this)">Thuwanawadi</div>
+            <div class="pill" onclick="setV('br','Mayangone',this)">Mayangone</div>
+            <div class="pill" onclick="setV('br','Bilin',this)">Bilin</div>
+            <div class="pill" onclick="setV('br','Theinzayat',this)">Theinzayat</div>
+        </div>
+        <div class="pill-row">
+            <div class="pill type-pill active" onclick="setV('tp','Complain',this)">Complain</div>
+            <div class="pill type-pill" onclick="setV('tp','New',this)">New Customer</div>
+        </div>
+        
+        <div id="formFields" class="form-group"></div>
+        
+        <div class="btn-flex">
+            <button class="btn-mini" onclick="doAct('viber')">VIBER</button>
+            <button class="btn-mini btn-save" onclick="doAct('save')">RECORD</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div id="rt" class="print-header" style="font-size: 18px; font-weight: 800; margin-bottom: 15px; text-align: center;">Hanthar Net Logs</div>
+        
+        <div class="no-print">
+            <div class="filter-row">
+                <input type="date" id="fD" onchange="load()" style="flex:1">
+                <select id="fB" onchange="load()" style="flex:1">
+                    <option value="">All Branches</option>
+                    <option value="Thaton">Thaton</option>
+                    <option value="Thuwanawadi">Thuwanawadi</option>
+                    <option value="Mayangone">Mayangone</option>
+                    <option value="Bilin">Bilin</option>
+                    <option value="Theinzayat">Theinzayat</option>
+                </select>
+            </div>
+            <button class="btn-mini btn-save" style="width:100%; border:none; margin-bottom:15px;" onclick="window.print()">🖨️ PRINT REPORT</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 120px;">ID</th>
+                        <th>NAME</th>
+                        <th>PHONE</th>
+                        <th style="width: 120px;">BRANCH</th>
+                        <th>ISSUE</th>
+                    </tr>
+                </thead>
+                <tbody id="logBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    let branch = 'Thaton', type = 'Complain';
+
+    function setV(cat, val, el) {
+        if(cat==='br') branch = val; else { type = val; render(); }
+        el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        el.classList.add('active'); load();
+    }
+
+    function render() {
+        const f = document.getElementById('formFields');
+        if(type === 'Complain') {
+            f.innerHTML = `
+                <label>Side Code</label><input type="text" id="side" placeholder="HTN-BL-0000">
+                <label>Customer Name</label><input type="text" id="name">
+                <label>Address</label><input type="text" id="addr">
+                <label>Phone Number</label><input type="tel" id="phone">
+                <label>Issue Type</label>
+                <select id="iss" onchange="document.getElementById('ow').style.display=(this.value==='Other'?'block':'none')">
+                    <option value="LOS">LOS</option><option value="Pon မီးခုန်">Pon မီးခုန်</option>
+                    <option value="No Internet">No Internet</option><option value="Password Change">Password Change</option>
+                    <option value="Other">Other (အခြား)</option>
+                </select>
+                <div id="ow" style="display:none; margin-top:5px;"><input type="text" id="oth" placeholder="Detail..."></div>`;
+        } else {
+            f.innerHTML = `
+                <label>Customer Name</label><input type="text" id="name">
+                <label>Address</label><textarea id="addr" rows="2"></textarea>
+                <label>Phone Number</label><input type="tel" id="phone">`;
+        }
+    }
+
+    function doAct(mode) {
+        const nI = document.getElementById('name'), pI = document.getElementById('phone'), 
+              aI = document.getElementById('addr'), sI = document.getElementById('side');
+        if(!nI.value || !pI.value) return;
+
+        const data = {
+            id: (type==='Complain'? sI.value : "NEW INSTALL"),
+            name: nI.value, addr: aI.value, phone: pI.value, br: branch, d: new Date().toISOString().split('T')[0],
+            detail: (type==='Complain'? (document.getElementById('iss').value==='Other'? document.getElementById('oth').value : document.getElementById('iss').value) : "New Installation")
+        };
+
+        let db = JSON.parse(localStorage.getItem('htn_v31') || '[]');
+        db.unshift(data); localStorage.setItem('htn_v31', JSON.stringify(db));
+        if(mode==='viber') window.location.href = `viber://forward?text=${encodeURIComponent(data.id+'\n'+data.name+'\n'+data.addr+'\n'+data.phone+'\n'+data.detail)}`;
+
+        // Clear Boxes
+        if(sI) sI.value = ""; nI.value = ""; aI.value = ""; pI.value = "";
+        if(document.getElementById('oth')) document.getElementById('oth').value = "";
+        load();
+    }
+
+    function load() {
+        const fD = document.getElementById('fD').value, fB = document.getElementById('fB').value;
+        const db = JSON.parse(localStorage.getItem('htn_v31') || '[]');
+        const body = document.getElementById('logBody');
+        document.getElementById('rt').innerText = (!fB) ? "Hanthar Net Logs" : fB + " Branch Logs";
+        body.innerHTML = "";
+        db.forEach(r => {
+            if((fD && r.d !== fD) || (fB && r.br !== fB)) return;
+            body.innerHTML += `<tr>
+                <td style="font-weight:700;">${r.id}</td>
+                <td class="wrap-cell">${r.name}</td>
+                <td>${r.phone}</td>
+                <td><span class="br-txt t-${r.br}">${r.br}</span></td>
+                <td class="wrap-cell">${r.detail}</td>
+            </tr>`;
+        });
+    }
+    window.onload = () => { render(); load(); };
+</script>
+</body>
+</html>
